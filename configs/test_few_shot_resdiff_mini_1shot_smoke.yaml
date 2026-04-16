@@ -1,0 +1,14 @@
+dataset: mini-imagenet
+dataset_args: {split: test}
+num_workers: 0
+n_way: 5
+n_query: 15
+n_batch: 1
+ep_per_batch: 1
+sampling_steps_default: 5
+eval_mode: rqro
+deterministic: true
+cudnn_benchmark: false
+cudnn_deterministic: true
+
+load: ./tmp/resdiff-smoke/latest/epoch-last.pth

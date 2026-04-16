@@ -1,0 +1,77 @@
+train_dataset: mini-imagenet
+train_dataset_args: {split: train}
+val_dataset: mini-imagenet
+val_dataset_args: {split: val}
+
+model: meta-baseline-resdiff
+model_args:
+    encoder: resnet12
+    encoder_args: {}
+    method: cos
+    temp: 10.0
+    temp_learnable: true
+    diffusion_args:
+        feature_dim: 512
+        hidden_dim: 512
+        time_embed_dim: 512
+        trunk_layers: 2
+        trunk_heads: 1
+        trunk_ff_dim: 1024
+        dropout: 0.0
+        train_timesteps: 100
+        beta_schedule: linear
+        beta_start: 1.0e-4
+        beta_end: 2.0e-2
+
+load_baseline_ckpt: ./save/meta_mini-imagenet-1shot_meta-baseline-resnet12/max-va.pth
+checkpoint_role: warmstart_baseline
+runtime_contract_profile: official
+
+n_way: 5
+n_shot: 1
+n_query: 15
+train_batches: 200
+ep_per_batch: 4
+val_batches: 200
+val_ep_per_batch: 4
+num_workers: 0
+freeze_bn: true
+max_epoch: 20
+
+teacher_mode: rqro
+teacher_args:
+    overfit_lr: 1.0e-3
+    overfit_steps: 10
+    delta_reg_weight: 1.0e-4
+
+loss_args:
+    enable_clip: true
+    enable_mono: true
+    enable_norm: true
+    clip_ratio: 0.25
+    eps_anchor: 1.0e-6
+    w_cls: 1.0
+    w_diff: 1.0
+    w_res: 1.0
+    w_mono: 0.2
+    w_norm: 0.1
+
+sampling_args:
+    supported_steps: [5, 10, 20]
+    default_steps: 10
+    rq_weight: 0.6
+    ro_weight: 0.4
+
+optimizer: sgd
+optimizer_args: {lr: 0.001, weight_decay: 5.e-4}
+
+seed: 0
+deterministic: true
+cudnn_benchmark: false
+cudnn_deterministic: true
+
+disable_save: false
+overwrite_save_dir: false
+save_dir: ./save/meta_mini-imagenet-1shot_meta-baseline-resdiff-resnet12_official
+emit_tmp_ckpt: false
+visualize_datasets: true

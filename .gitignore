@@ -1,0 +1,32 @@
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE/editor files
+.vscode/
+.idea/
+
+# Dataset material and generated experiment outputs
+materials/
+save/
+recover_artifacts/
+tmp/
+
+# Model checkpoints and serialized artifacts
+*.pth
+*.pt
+*.ckpt
+
+# Logs and temporary reports
+*.log
+*.tmp
+tmp_meta-baseline.pdf
+
+# Agent/planning artifacts that are not part of the reusable codebase
+planning/
+*task_plan*.md
+*findings*.md
+*progress*.md
+implementation_prompt.md
+*_security_scan.md
